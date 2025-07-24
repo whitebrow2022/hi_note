@@ -1,0 +1,5 @@
+/vs_env.sh
+/build/
+/prebuilt/
+*.ninja_deps
+
