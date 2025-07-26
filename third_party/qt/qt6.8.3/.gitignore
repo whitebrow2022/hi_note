@@ -1,0 +1,5 @@
+/src/
+/debug/
+/static_msvc2019_64/
+!qt-src-5.15.17.zip
+/qt_build_time_timing_analysis.txt
