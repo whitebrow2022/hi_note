@@ -173,7 +173,6 @@ if(WIN32)
         foreach(SEVEN_7ZIP_SRC_FILE_PATH ${ZIP_SRC})
             get_filename_component(FILE_EXT_NAME "${SEVEN_7ZIP_SRC_FILE_PATH}" EXT)
             if(".cpp" STREQUAL "${FILE_EXT_NAME}")
-                message(STATUS "SEVEN_7ZIP_SRC_FILE_PATH: ${SEVEN_7ZIP_SRC_FILE_PATH}")
                 set_source_files_properties("${SEVEN_7ZIP_SRC_FILE_PATH}" PROPERTIES 
                     COMPILE_FLAGS "/Yu${PRE_COMPILE_H} /FI${PRE_COMPILE_H}"
                     )
