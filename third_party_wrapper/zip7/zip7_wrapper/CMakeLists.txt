@@ -31,13 +31,17 @@ endif()
 source_group(TREE ${ZIP7_WRAPPER_SRC_DIR} PREFIX "src" FILES ${ZIP7_WRAPPER_SOURCES})
 
 if(WIN32 AND USE_PRE_COMPILE)
-    set(PRE_COMPILE_H "${CMAKE_CURRENT_BINARY_DIR}/PreCompile.h")
-    set(PRE_COMPILE_CPP "${CMAKE_CURRENT_BINARY_DIR}/PreCompile.cpp")
-    set(PRE_COMPILE_SOURCE_DIR_LIST 
-        "${CMAKE_CURRENT_SOURCE_DIR}"
-        )
-    set(PRE_COMPILE_CUSTOM_HEADER_LIST "")
-    GeneratePreCompileFiles("${PRE_COMPILE_SOURCE_DIR_LIST}" "${PRE_COMPILE_H}" "${PRE_COMPILE_CPP}" "${PRE_COMPILE_CUSTOM_HEADER_LIST}")
+    # set(PRE_COMPILE_H "${CMAKE_CURRENT_BINARY_DIR}/PreCompile.h")
+    # set(PRE_COMPILE_CPP "${CMAKE_CURRENT_BINARY_DIR}/PreCompile.cpp")
+    # set(PRE_COMPILE_SOURCE_DIR_LIST 
+    #     "${CMAKE_CURRENT_SOURCE_DIR}"
+    #     )
+    # set(PRE_COMPILE_CUSTOM_HEADER_LIST "7z_detail/cpp/common/common.h")
+    # GeneratePreCompileFiles("${PRE_COMPILE_SOURCE_DIR_LIST}" "${PRE_COMPILE_H}" "${PRE_COMPILE_CPP}" "${PRE_COMPILE_CUSTOM_HEADER_LIST}")
+    # list(APPEND ZIP7_WRAPPER_SOURCES ${PRE_COMPILE_CPP})
+
+    set(PRE_COMPILE_H "${ZIP7_WRAPPER_SRC_DIR}/StdAfx.h")
+    set(PRE_COMPILE_CPP "${ZIP7_WRAPPER_SRC_DIR}/StdAfx.cpp")
     list(APPEND ZIP7_WRAPPER_SOURCES ${PRE_COMPILE_CPP})
 endif()
 
@@ -58,7 +62,7 @@ if(WIN32 AND USE_PRE_COMPILE)
             endif()
         endforeach()
         set_source_files_properties("${PRE_COMPILE_CPP}" 
-            PROPERTIES COMPILE_FLAGS "/Yc${PRE_COMPILE_H}"
+            PROPERTIES COMPILE_FLAGS "/YcStdAfx.h"
             )
     endif()
 endif()

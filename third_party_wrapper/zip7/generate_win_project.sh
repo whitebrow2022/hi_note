@@ -25,7 +25,7 @@ BUILD_SUB_DIR="zip7"
 CMAKE_BUILD_OUT_DIR="${CMAKE_BUILD_DIR}"
 LOG_MSG="generate ${BUILD_SUB_DIR} project" 
 echo_green "${LOG_MSG} ..."
-cmake -S "${CMAKE_SRC_DIR}" -B "${CMAKE_BUILD_OUT_DIR}" -G "Visual Studio 17 2022" -A x64 -T v143 -DCMAKE_CONFIGURATION_TYPES="Debug;Release" -DUSE_MT_LIBS:BOOL=OFF -DUSE_PRE_COMPILE:BOOL=OFF
+cmake -S "${CMAKE_SRC_DIR}" -B "${CMAKE_BUILD_OUT_DIR}" -G "Visual Studio 17 2022" -A x64 -T v143 -DCMAKE_CONFIGURATION_TYPES="Debug;Release" -DUSE_MT_LIBS:BOOL=OFF -DUSE_PRE_COMPILE:BOOL=ON
 if [ $? -ne 0 ]; then
   echo "${LOG_MSG} failed"
   exit 1
