@@ -59,7 +59,7 @@ if(WIN32)
 endif()
 
 file(REAL_PATH "${CMAKE_CURRENT_SOURCE_DIR}/../.." OPENSSL_DIR)
-message(STATUS "[${OPENSSL_DIR}] OPENSSL_DIR Dir: ${OPENSSL_DIR}")
+message(STATUS "[${PROJECT_NAME}] OPENSSL_DIR Dir: ${OPENSSL_DIR}")
 
 # openssl prebuit
 if(USE_MT_LIBS)
