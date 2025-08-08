@@ -1,6 +1,67 @@
 #include "main_window.h"
 
+//
+#include <Windows.h>
+
+#include <QEvent>
 #include <QVBoxLayout>
+
+OverlayWidget::OverlayWidget(MainWindow *main_window) : QWidget(nullptr), main_window_(main_window) {
+  setObjectName("OverlayWidget");
+  main_window_->installEventFilter(this);
+  setWindowFlags(Qt::FramelessWindowHint);
+  setAttribute(Qt::WA_TranslucentBackground);
+  setWindowOpacity(0.1);
+
+  QVBoxLayout *layout = new QVBoxLayout(this);
+  QLabel *label_ = new QLabel(this);
+  label_->setText("Hello, Qt!");
+  label_->setAlignment(Qt::AlignCenter);
+  layout->addWidget(label_);
+}
+OverlayWidget::~OverlayWidget() {}
+
+bool OverlayWidget::eventFilter(QObject *watched, QEvent *event) {
+  if (watched == main_window_) {
+    auto event_type = event->type();
+    if (event_type == QEvent::Move) {
+      QMetaObject::invokeMethod(
+          this,
+          [this]() {
+            auto parent_pos = main_window_->TextEditGlobalPos();
+            SetWindowPos(reinterpret_cast<HWND>(winId()), nullptr, parent_pos.x(), parent_pos.y(), 0, 0,
+                         SWP_NOZORDER | SWP_NOSIZE | SWP_NOACTIVATE);
+          },
+          Qt::QueuedConnection);
+    } else if (event_type == QEvent::Resize) {
+      QMetaObject::invokeMethod(
+          this,
+          [this]() {
+            auto overlay_size = QSize(200, 200);
+            setMinimumSize(overlay_size);
+            setMaximumSize(overlay_size);
+            setFixedSize(overlay_size);
+
+            auto parent_pos = main_window_->TextEditGlobalPos();
+            SetWindowPos(reinterpret_cast<HWND>(winId()), nullptr, parent_pos.x(), parent_pos.y(), 0, 0,
+                         SWP_NOZORDER | SWP_NOSIZE | SWP_NOACTIVATE);
+          },
+          Qt::QueuedConnection);
+    } else if (QEvent::Show == event_type) {
+      auto child_hwnd = reinterpret_cast<HWND>(winId());
+      auto parent_hwnd = reinterpret_cast<HWND>(main_window_->winId());
+      if (GetWindow(child_hwnd, GW_OWNER) != parent_hwnd) {
+        SetLastError(0);
+        auto ret = SetWindowLongPtr(child_hwnd, GWLP_HWNDPARENT, (LONG_PTR)parent_hwnd);
+        auto last_error = GetLastError();
+        if (!ret && last_error != ERROR_SUCCESS) {
+        }
+      }
+    } else if (QEvent::Hide == event_type) {
+    }
+  }
+  return QWidget::eventFilter(watched, event);
+}
 
 MainWindow::MainWindow(QWidget *parent) : QMainWindow(parent) {
   // Set main window size
@@ -33,9 +94,22 @@ MainWindow::MainWindow(QWidget *parent) : QMainWindow(parent) {
 
   manager_ = new QNetworkAccessManager(this);
   connect(manager_, &QNetworkAccessManager::finished, this, &MainWindow::OnNetworkFinished);
+
+  overlay_ = new OverlayWidget(this);
+  overlay_->show();
 }
 
 MainWindow::~MainWindow() {}
+
+QPoint MainWindow::TextEditGlobalPos() { return text_edit_->mapToGlobal(text_edit_->pos()); }
+
+void MainWindow::closeEvent(QCloseEvent * /*event*/) {
+  if (overlay_) {
+    overlay_->close();
+    overlay_->deleteLater();
+    overlay_ = nullptr;
+  }
+}
 
 void MainWindow::OnButtonClicked() {
   label_->setText("Button clicked!");
@@ -44,6 +118,8 @@ void MainWindow::OnButtonClicked() {
   QNetworkRequest request(url);
 
   manager_->get(request);
+
+  overlay_->setWindowOpacity(1);
 }
 
 void MainWindow::OnNetworkFinished(QNetworkReply *reply) {

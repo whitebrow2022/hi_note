@@ -7,12 +7,33 @@
 #include <QPushButton>
 #include <QTextEdit>
 
+class MainWindow;
+class OverlayWidget : public QWidget {
+  Q_OBJECT
+
+ public:
+  explicit OverlayWidget(MainWindow *main_window);
+  ~OverlayWidget();
+
+ protected:
+  bool eventFilter(QObject *watched, QEvent *event);
+
+ private:
+  MainWindow *main_window_{nullptr};
+};
+
 class MainWindow : public QMainWindow {
   Q_OBJECT
 
  public:
   MainWindow(QWidget *parent = nullptr);
   ~MainWindow();
+
+ public:
+  QPoint TextEditGlobalPos();
+
+ protected:
+  void closeEvent(QCloseEvent *event) override;
 
  private slots:
   void OnButtonClicked();  // Slot for button click
@@ -22,6 +43,8 @@ class MainWindow : public QMainWindow {
   QLabel *label_{nullptr};        // Text label to display
   QPushButton *button_{nullptr};  // Button
   QTextEdit *text_edit_{nullptr};
+
+  OverlayWidget *overlay_{nullptr};
 
   QNetworkAccessManager *manager_{nullptr};
 };
