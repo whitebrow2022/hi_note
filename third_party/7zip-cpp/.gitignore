@@ -1,0 +1,9 @@
+/vs_env.sh
+/build/
+/prebuilt/
+/prebuilt_mt/
+/prebuilt_mtd/
+/prebuilt_*/
+*.pem
+*.key
+*.DS_Store
