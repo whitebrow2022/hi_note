@@ -1,0 +1,68 @@
+#include "dui_application.h"
+
+// headers ui
+#include "hello_frame.h"
+
+//
+#include "spdlog_wrapper/log/logger.h"
+
+//
+#include "hello_core_application.h"
+
+int WINAPI WinMain(_In_ HINSTANCE inst, _In_opt_ HINSTANCE /*prev_instance*/, _In_ LPSTR /*cmd_line*/,
+                   _In_ int /*cmd_show*/) {
+  WCHAR path[MAX_PATH];
+  GetModuleFileNameW(NULL, path, MAX_PATH);
+  std::wstring exe_path(path);
+  std::wstring exe_dir_path = exe_path.substr(0, exe_path.find_last_of(L"\\"));
+  // Init Log
+  std::string u8_exe_dir_path = Utf16ToUtf8(exe_dir_path);
+  std::string log_full_path = u8_exe_dir_path + "\\hello_app.log";
+  SPDLOG_WRAPPER::SpdLogLogger::GetInstance()->InitLog(log_full_path);
+
+  DuiApplication::SetResourceInstance(inst);
+
+  HelloFrame* frame = nullptr;
+  do {
+    HRESULT hr = ::CoInitialize(nullptr);
+    if (FAILED(hr)) {
+      break;
+    }
+
+    frame = new HelloFrame();
+    if (frame == nullptr) {
+      break;
+    }
+    frame->Create(nullptr, TEXT("HelloImGuiApp"), WS_OVERLAPPEDWINDOW, WS_EX_WINDOWEDGE, 100, 100, 1280, 800);
+
+    // Main loop
+    bool done = false;
+    while (!done) {
+      // Poll and handle messages (inputs, window resize, etc.)
+      // See the WndProc() function below for our to dispatch events to the
+      // Win32 backend.
+      MSG msg;
+      while (::PeekMessage(&msg, nullptr, 0U, 0U, PM_REMOVE)) {
+        ::TranslateMessage(&msg);
+        ::DispatchMessage(&msg);
+        if (msg.message == WM_QUIT) {
+          done = true;
+        }
+      }
+      if (done) {
+        break;
+      }
+
+      frame->RenderFrame();
+    }
+
+    ::CoUninitialize();
+  } while (false);
+
+  if (frame) {
+    delete frame;
+  }
+
+  SPDLOG_WRAPPER::SpdLogLogger::GetInstance()->UnInitLog();
+  return 0;
+}
