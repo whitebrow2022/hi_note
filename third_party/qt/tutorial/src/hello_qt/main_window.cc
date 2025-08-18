@@ -4,7 +4,15 @@
 #include <Windows.h>
 
 #include <QEvent>
+#include <QMenuBar>
+#include <QProcess>
 #include <QVBoxLayout>
+
+// spdlog
+#include "spdlog_wrapper/log/logger.h"
+
+//
+#include "qt_wrapper/process/process_worker.h"
 
 OverlayWidget::OverlayWidget(MainWindow *main_window) : QWidget(nullptr), main_window_(main_window) {
   setObjectName("OverlayWidget");
@@ -65,7 +73,7 @@ bool OverlayWidget::eventFilter(QObject *watched, QEvent *event) {
 
 MainWindow::MainWindow(QWidget *parent) : QMainWindow(parent) {
   // Set main window size
-  setFixedSize(800, 600);
+  setMinimumSize(800, 600);
 
   QWidget *central_widget = new QWidget(this);
   this->setCentralWidget(central_widget);
@@ -97,6 +105,8 @@ MainWindow::MainWindow(QWidget *parent) : QMainWindow(parent) {
 
   overlay_ = new OverlayWidget(this);
   overlay_->show();
+
+  InitMenu();
 }
 
 MainWindow::~MainWindow() {}
@@ -109,6 +119,12 @@ void MainWindow::closeEvent(QCloseEvent * /*event*/) {
     overlay_->deleteLater();
     overlay_ = nullptr;
   }
+}
+
+void MainWindow::InitMenu() {
+  QMenu *process_menu = menuBar()->addMenu("process");
+  QAction *process_action = process_menu->addAction("process");
+  connect(process_action, &QAction::triggered, this, &MainWindow::OnProcessAction);
 }
 
 void MainWindow::OnButtonClicked() {
@@ -130,4 +146,19 @@ void MainWindow::OnNetworkFinished(QNetworkReply *reply) {
     text_edit_->setPlainText("Error: " + reply->errorString());
   }
   reply->deleteLater();
+}
+
+void MainWindow::OnProcessAction() {
+  LOG_TRACE() << "begin:";
+  QT_WRAPPER::ProcessWorker *worker = new QT_WRAPPER::ProcessWorker(true);
+  QString process_exe_path = R"(C:\Program Files\7-Zip\7z.exe)";
+  QStringList args;
+  args.append("x");
+  args.append(R"(E:\setup\cmake-3.29.0-windows-x86_64.msi)");
+  QString dst_dir = R"(E:\setup\tmp)";
+  args.append("-o" + dst_dir);
+  args.append("-aoa");
+  args.append("-bsp1");
+  worker->Run(process_exe_path, args);
+  LOG_TRACE() << "end";
 }

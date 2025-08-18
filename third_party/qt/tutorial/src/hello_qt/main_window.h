@@ -35,9 +35,14 @@ class MainWindow : public QMainWindow {
  protected:
   void closeEvent(QCloseEvent *event) override;
 
+ private:
+  void InitMenu();
+
  private slots:
   void OnButtonClicked();  // Slot for button click
   void OnNetworkFinished(QNetworkReply *reply);
+
+  void OnProcessAction();
 
  private:
   QLabel *label_{nullptr};        // Text label to display
