@@ -131,8 +131,19 @@ if(QT_VERSION_MAJOR EQUAL 6)
     )
 endif()
 
+# spdlog
+file(REAL_PATH "${CMAKE_CURRENT_SOURCE_DIR}/../../../spdlog/spdlog" SPDLOG_DIR)
+message(STATUS "[${PROJECT_NAME}] SPDLOG_DIR Dir: ${SPDLOG_DIR}")
+set(SPDLOG_INCLUDE_DIR "${SPDLOG_DIR}/include")
+message(STATUS "[${PROJECT_NAME}] SPDLOG_INCLUDE_DIR Dir: ${SPDLOG_INCLUDE_DIR}")
+# spdlog wrapper
+file(REAL_PATH "${CMAKE_CURRENT_SOURCE_DIR}/../../../spdlog/tutorial/src/spdlog_wrapper" SPDLOG_WRAPPER_DIR)
+message(STATUS "[${PROJECT_NAME}] SPDLOG_WRAPPER_DIR Dir: ${SPDLOG_WRAPPER_DIR}")
+
+add_subdirectory("${SPDLOG_WRAPPER_DIR}" spdlog_wrapper)
+
 # fix: qInfo qInstallMessageHandler release build no callback
 add_definitions(-DQT_MESSAGELOGCONTEXT)
 
-#
+add_subdirectory(qt_wrapper "qt_wrapper")
 add_subdirectory(hello_qt)
