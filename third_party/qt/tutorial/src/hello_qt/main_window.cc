@@ -12,6 +12,7 @@
 #include "spdlog_wrapper/log/logger.h"
 
 //
+#include "qt_wrapper/process/powerful_process_worker.h"
 #include "qt_wrapper/process/process_worker.h"
 
 OverlayWidget::OverlayWidget(MainWindow *main_window) : QWidget(nullptr), main_window_(main_window) {
@@ -122,9 +123,15 @@ void MainWindow::closeEvent(QCloseEvent * /*event*/) {
 }
 
 void MainWindow::InitMenu() {
-  QMenu *process_menu = menuBar()->addMenu("process");
-  QAction *process_action = process_menu->addAction("process");
-  connect(process_action, &QAction::triggered, this, &MainWindow::OnProcessAction);
+  QMenu *process_menu = menuBar()->addMenu("Process");
+  {
+    QAction *process_action = process_menu->addAction("Process");
+    connect(process_action, &QAction::triggered, this, &MainWindow::OnProcessAction);
+  }
+  {
+    QAction *process_action = process_menu->addAction("PowerfulProcess");
+    connect(process_action, &QAction::triggered, this, &MainWindow::OnPowerfulProcessAction);
+  }
 }
 
 void MainWindow::OnButtonClicked() {
@@ -151,6 +158,21 @@ void MainWindow::OnNetworkFinished(QNetworkReply *reply) {
 void MainWindow::OnProcessAction() {
   LOG_TRACE() << "begin:";
   QT_WRAPPER::ProcessWorker *worker = new QT_WRAPPER::ProcessWorker(true);
+  QString process_exe_path = R"(C:\Program Files\7-Zip\7z.exe)";
+  QStringList args;
+  args.append("x");
+  args.append(R"(E:\setup\cmake-3.29.0-windows-x86_64.msi)");
+  QString dst_dir = R"(E:\setup\tmp)";
+  args.append("-o" + dst_dir);
+  args.append("-aoa");
+  args.append("-bsp1");
+  worker->Run(process_exe_path, args);
+  LOG_TRACE() << "end";
+}
+
+void MainWindow::OnPowerfulProcessAction() {
+  LOG_TRACE() << "begin:";
+  QT_WRAPPER::PowerfulProcessWorker *worker = new QT_WRAPPER::PowerfulProcessWorker(true);
   QString process_exe_path = R"(C:\Program Files\7-Zip\7z.exe)";
   QStringList args;
   args.append("x");

@@ -22,9 +22,9 @@ class QT_WRAPPER_API ProcessWorker : public QObject {
 
  private slots:
   void OnProcessStarted();
-  void OnProcessFinished(int exitCode, QProcess::ExitStatus exitStatus);
-  void OnProcessErrorOccurred(QProcess::ProcessError error);
-  void OnProcessStateChanged(QProcess::ProcessState state);
+  void OnProcessFinished(int exitCode, ::QProcess::ExitStatus exitStatus);
+  void OnProcessErrorOccurred(::QProcess::ProcessError error);
+  void OnProcessStateChanged(::QProcess::ProcessState state);
   void OnProcessReadyReadStandardOutput();
   void OnProcessReadyReadStandardError();
 

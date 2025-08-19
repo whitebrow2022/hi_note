@@ -43,6 +43,7 @@ class MainWindow : public QMainWindow {
   void OnNetworkFinished(QNetworkReply *reply);
 
   void OnProcessAction();
+  void OnPowerfulProcessAction();
 
  private:
   QLabel *label_{nullptr};        // Text label to display
