@@ -50,6 +50,15 @@ set_target_properties(${PROJECT_NAME} PROPERTIES
    AUTORCC ON
 )
 target_link_libraries(${PROJECT_NAME} PRIVATE Qt${QT_VERSION_MAJOR}::Core)
+if(QT_VERSION_MAJOR EQUAL 6)
+    target_include_directories(${PROJECT_NAME} PRIVATE 
+        ${Qt6Core_PRIVATE_INCLUDE_DIRS} 
+    )
+else() 
+    target_include_directories(${PROJECT_NAME} PRIVATE 
+        ${Qt5Core_PRIVATE_INCLUDE_DIRS} 
+    )
+endif()
 target_link_libraries(${PROJECT_NAME} PRIVATE spdlog_wrapper)
 if(WIN32)
     # To disable deprecation, use _CRT_SECURE_NO_WARNING
