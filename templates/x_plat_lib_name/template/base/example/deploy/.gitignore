@@ -1,0 +1,5 @@
+/installer.version.in
+/installer_version.rc
+/vs_env.sh
+*.log
+*.res
