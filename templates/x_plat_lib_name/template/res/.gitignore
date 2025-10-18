@@ -1,0 +1,7 @@
+*.version.in
+*_version.rc
+*_info.plist
+*.plist
+/images/
+*.qm
+*.qrc

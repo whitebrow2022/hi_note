@@ -1,0 +1,9 @@
+// icon resource script.
+//
+#include "windows.h"
+
+/////////////////////////////////////////////////////////////////////////////
+//
+// Icon
+//
+IDI_APPICON               ICON                    "x_plat_lib_name_app_logo.ico"

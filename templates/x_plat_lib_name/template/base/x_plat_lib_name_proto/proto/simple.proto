@@ -1,0 +1,24 @@
+syntax = "proto3";
+
+package tutorial;
+
+// User 数据类型
+message User {
+  int32 id = 1;               // 用户 ID
+  string name = 2;            // 用户名称
+  string email = 3;           // 用户邮箱
+}
+
+// Address 数据类型
+message Address {
+  string street = 1;          // 街道地址
+  string city = 2;            // 城市
+  string state = 3;           // 省/州
+  string zip_code = 4;        // 邮政编码
+}
+
+// 定义一个复合类型的请求
+message UserAddressRequest {
+  User user = 1;              // 嵌套 User 类型
+  Address address = 2;        // 嵌套 Address 类型
+}

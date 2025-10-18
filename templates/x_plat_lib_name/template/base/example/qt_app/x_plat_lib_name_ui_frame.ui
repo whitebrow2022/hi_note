@@ -1,0 +1,295 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>XPlatLibNameFrame</class>
+ <widget class="QMainWindow" name="XPlatLibNameFrame">
+  <property name="geometry">
+   <rect>
+    <x>0</x>
+    <y>0</y>
+    <width>800</width>
+    <height>600</height>
+   </rect>
+  </property>
+  <property name="windowTitle">
+   <string>XPlatLibName</string>
+  </property>
+  <widget class="QWidget" name="centralwidget">
+   <layout class="QVBoxLayout" name="verticalLayout">
+    <item>
+     <layout class="QVBoxLayout" name="outputLayout">
+      <item>
+       <widget class="QLabel" name="outputLabel">
+        <property name="text">
+         <string>Output:</string>
+        </property>
+       </widget>
+      </item>
+      <item>
+       <widget class="QTextEdit" name="outputEdit">
+        <property name="readOnly">
+         <bool>true</bool>
+        </property>
+       </widget>
+      </item>
+     </layout>
+    </item>
+   </layout>
+  </widget>
+  <widget class="QMenuBar" name="menuBar">
+   <property name="geometry">
+    <rect>
+     <x>0</x>
+     <y>0</y>
+     <width>800</width>
+     <height>22</height>
+    </rect>
+   </property>
+   <widget class="QMenu" name="menuFeat">
+    <property name="title">
+     <string>Feat</string>
+    </property>
+    <addaction name="actionConfirm"/>
+    <addaction name="separator"/>
+    <addaction name="actionTray"/>
+    <addaction name="separator"/>
+    <addaction name="actionExit"/>
+   </widget>
+   <widget class="QMenu" name="menuCrypto">
+    <property name="title">
+     <string>crypto</string>
+    </property>
+    <addaction name="actionDecrypt"/>
+    <addaction name="actionEncrypt"/>
+   </widget>
+   <widget class="QMenu" name="menuNet">
+    <property name="title">
+     <string>net</string>
+    </property>
+    <addaction name="actionHttpGet"/>
+    <addaction name="actionHttpHead"/>
+   </widget>
+   <widget class="QMenu" name="menuImage">
+    <property name="title">
+     <string>image</string>
+    </property>
+    <addaction name="actionIcoToPng"/>
+   </widget>
+   <widget class="QMenu" name="menuThirdParty">
+    <property name="title">
+     <string>ThirdParty</string>
+    </property>
+    <addaction name="actionOpenssl"/>
+   </widget>
+   <widget class="QMenu" name="menuFile">
+    <property name="title">
+     <string>File</string>
+    </property>
+    <addaction name="actionFileMove"/>
+    <addaction name="actionFileCategory"/>
+    <addaction name="actionFileUnzip"/>
+    <addaction name="actionHook"/>
+    <addaction name="actionProto"/>
+    <addaction name="actionFileZlib"/>
+   </widget>
+   <widget class="QMenu" name="menuHelp">
+    <property name="title">
+     <string>Help</string>
+    </property>
+    <addaction name="actionAbout"/>
+    <addaction name="actionOpenLogFolder"/>
+   </widget>
+   <addaction name="menuFeat"/>
+   <addaction name="menuCrypto"/>
+   <addaction name="menuNet"/>
+   <addaction name="menuImage"/>
+   <addaction name="menuThirdParty"/>
+   <addaction name="menuFile"/>
+   <addaction name="menuHelp"/>
+  </widget>
+  <widget class="QToolBar" name="mainToolBar">
+   <attribute name="toolBarArea">
+    <enum>TopToolBarArea</enum>
+   </attribute>
+   <attribute name="toolBarBreak">
+    <bool>false</bool>
+   </attribute>
+   <addaction name="actionAbout"/>
+   <addaction name="actionOpenLogFolder"/>
+   <addaction name="separator"/>
+   <addaction name="actionExit"/>
+  </widget>
+  <widget class="QStatusBar" name="statusbar"/>
+  <action name="actionDecrypt">
+   <property name="icon">
+    <iconset>
+     <normaloff>:/images/create.png</normaloff>:/images/create.png</iconset>
+   </property>
+   <property name="text">
+    <string>decrypt</string>
+   </property>
+   <property name="toolTip">
+    <string>decrypt</string>
+   </property>
+   <property name="shortcut">
+    <string>Ctrl+N</string>
+   </property>
+  </action>
+  <action name="actionEncrypt">
+   <property name="icon">
+    <iconset>
+     <normaloff>:/images/create.png</normaloff>:/images/create.png</iconset>
+   </property>
+   <property name="text">
+    <string>encrypt</string>
+   </property>
+   <property name="toolTip">
+    <string>encrypt</string>
+   </property>
+   <property name="shortcut">
+    <string>Ctrl+N</string>
+   </property>
+  </action>
+  <action name="actionConfirm">
+   <property name="icon">
+    <iconset>
+     <normaloff>:/images/create.png</normaloff>:/images/create.png</iconset>
+   </property>
+   <property name="text">
+    <string>Confirm</string>
+   </property>
+   <property name="toolTip">
+    <string>Confirm</string>
+   </property>
+   <property name="shortcut">
+    <string>Ctrl+N</string>
+   </property>
+  </action>
+  <action name="actionTray">
+   <property name="text">
+    <string>Tray</string>
+   </property>
+   <property name="toolTip">
+    <string>Test Tray</string>
+   </property>
+  </action>
+  <action name="actionExit">
+   <property name="icon">
+    <iconset>
+     <normaloff>:/images/exit.png</normaloff>:/images/exit.png</iconset>
+   </property>
+   <property name="text">
+    <string>Exit</string>
+   </property>
+   <property name="toolTip">
+    <string>Exit XPlatLibName</string>
+   </property>
+  </action>
+  <action name="actionAbout">
+   <property name="icon">
+    <iconset>
+     <normaloff>:/images/info.png</normaloff>:/images/info.png</iconset>
+   </property>
+   <property name="text">
+    <string>About</string>
+   </property>
+   <property name="toolTip">
+    <string>About XPlatLibName</string>
+   </property>
+  </action>
+  <action name="actionOpenLogFolder">
+   <property name="icon">
+    <iconset>
+     <normaloff>:/images/open.png</normaloff>:/images/open.png</iconset>
+   </property>
+   <property name="text">
+    <string>OpenLogFolder</string>
+   </property>
+   <property name="toolTip">
+    <string>Open Log Folder</string>
+   </property>
+  </action>
+  <action name="actionHttpGet">
+   <property name="text">
+    <string>http get</string>
+   </property>
+   <property name="toolTip">
+    <string>http get</string>
+   </property>
+  </action>
+  <action name="actionHttpHead">
+   <property name="text">
+    <string>http head</string>
+   </property>
+   <property name="toolTip">
+    <string>http head</string>
+   </property>
+  </action>
+  <action name="actionIcoToPng">
+   <property name="text">
+    <string>Ico To Png</string>
+   </property>
+   <property name="toolTip">
+    <string>Convert ico to png</string>
+   </property>
+  </action>
+  <action name="actionOpenssl">
+   <property name="text">
+    <string>Openssl</string>
+   </property>
+   <property name="toolTip">
+    <string>Test Openssl</string>
+   </property>
+  </action>
+  <action name="actionFileMove">
+   <property name="text">
+    <string>FileMove</string>
+   </property>
+   <property name="toolTip">
+    <string>Test Move File</string>
+   </property>
+  </action>
+  <action name="actionFileCategory">
+   <property name="text">
+    <string>FileCategory</string>
+   </property>
+   <property name="toolTip">
+    <string>Test Category File</string>
+   </property>
+  </action>
+  <action name="actionFileUnzip">
+   <property name="text">
+    <string>FileUnzip</string>
+   </property>
+   <property name="toolTip">
+    <string>Test Unzip File</string>
+   </property>
+  </action>
+  <action name="actionHook">
+   <property name="text">
+    <string>Hook</string>
+   </property>
+   <property name="toolTip">
+    <string>Test Hook Process</string>
+   </property>
+  </action>
+  <action name="actionProto">
+   <property name="text">
+    <string>Protobuf</string>
+   </property>
+   <property name="toolTip">
+    <string>Test Protobuf</string>
+   </property>
+  </action>
+  <action name="actionFileZlib">
+   <property name="text">
+    <string>FileZlib</string>
+   </property>
+   <property name="toolTip">
+    <string>Test Zlib File</string>
+   </property>
+  </action>
+ </widget>
+ <layoutdefault spacing="6" margin="11"/>
+ <resources/>
+ <connections/>
+</ui>
